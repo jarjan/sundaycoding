@@ -9,7 +9,7 @@ fs.readFile(inputFile, { encoding: "utf8" })
   .then((str) => {
     const arr = str.split("\n");
 
-    // console.log("part1: ", part1(arr));
+    console.log("part1: ", part1(arr));
     // console.log("part2: ", part2(arr));
   })
   .catch((err) => {
@@ -22,9 +22,24 @@ const test = [
 ];
 
 function part1(arr) {
-  let sum = 0;
+  const map = new Map();
+  for (let i = 0; i < arr.length; i++) {
+    const num = arr[i];
+    if (map.has(num)) {
+      map.set(num, map.get(num) + 1);
+    } else {
+      map.set(num, 1);
+    }
+  }
 
-  return sum;
+  const sortedArr = Array.from(map.entries()).toSorted(
+    ([prevNum, prevCount], [nextNum, nextCount]) => nextCount - prevCount,
+  );
+
+  const result =
+    BigInt(sortedArr[0][0]) * BigInt(sortedArr[1][0]) * BigInt(sortedArr[2][0]);
+
+  return result.toString();
 }
 
 console.log("test1: ", part1(test));
